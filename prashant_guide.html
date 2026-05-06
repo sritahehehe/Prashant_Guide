@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Section 2 – Practical Work: Command Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&family=Manrope:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --card: #13161d;
+    --card2: #181c25;
+    --border: #1f2535;
+    --accent: #4ade80;
+    --accent2: #facc15;
+    --accent3: #38bdf8;
+    --danger: #f87171;
+    --purple: #c084fc;
+    --text: #e2e8f0;
+    --sub: #64748b;
+    --code: #0a0d12;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 52px 40px 44px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(160deg, #0d0f14 60%, #111620 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -60px;
+    width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,222,128,0.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .module-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 18px; display: block;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px; font-weight: 800; line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--sub); max-width: 560px; font-size: 14px; margin-bottom: 26px; }
+
+  .tool-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tool {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; padding: 4px 10px;
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 5px; color: var(--sub);
+  }
+
+  /* MAIN */
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 24px 60px; }
+
+  /* SECTION DIVIDER */
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--sub);
+    padding: 28px 0 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sec-label span { color: var(--accent); }
+
+  /* COMMAND CARD */
+  .cmd-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .cmd-top {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .step-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .dot-green  { background: rgba(74,222,128,0.12); color: var(--accent); border: 1px solid rgba(74,222,128,0.25); }
+  .dot-yellow { background: rgba(250,204,21,0.12); color: var(--accent2); border: 1px solid rgba(250,204,21,0.25); }
+  .dot-blue   { background: rgba(56,189,248,0.12); color: var(--accent3); border: 1px solid rgba(56,189,248,0.25); }
+  .dot-red    { background: rgba(248,113,113,0.12); color: var(--danger); border: 1px solid rgba(248,113,113,0.25); }
+  .dot-purple { background: rgba(192,132,252,0.12); color: var(--purple); border: 1px solid rgba(192,132,252,0.25); }
+
+  .cmd-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700; margin-bottom: 4px;
+  }
+  .cmd-info p {
+    font-size: 13px; color: var(--sub); line-height: 1.6;
+  }
+  .cmd-info p strong { color: #94a3b8; }
+
+  /* CODE */
+  .code-wrap {
+    background: var(--code);
+    border-top: 1px solid #151b28;
+  }
+  .code-bar {
+    background: #0f1218;
+    padding: 7px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #151b28;
+  }
+  .code-bar .dots { display: flex; gap: 5px; }
+  .code-bar .dots span { width: 8px; height: 8px; border-radius: 50%; }
+  .code-bar .dots span:nth-child(1) { background: #ff5f57; }
+  .code-bar .dots span:nth-child(2) { background: #febc2e; }
+  .code-bar .dots span:nth-child(3) { background: #28c840; }
+  .code-bar .lang {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; color: #3d4a60;
+  }
+  pre {
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .cm  { color: #374151; font-style: italic; }
+  .kw  { color: var(--accent); }
+  .st  { color: #86efac; }
+  .fl  { color: var(--accent3); }
+  .op  { color: var(--accent2); }
+
+  /* EXPECTED OUTPUT */
+  .expected {
+    margin: 0;
+    padding: 12px 20px;
+    background: rgba(74,222,128,0.04);
+    border-top: 1px solid rgba(74,222,128,0.1);
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.65;
+  }
+  .expected strong { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+  /* WARN BOX */
+  .warn-box {
+    background: rgba(248,113,113,0.05);
+    border: 1px solid rgba(248,113,113,0.15);
+    border-left: 3px solid var(--danger);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .warn-box strong { color: var(--danger); }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(56,189,248,0.05);
+    border: 1px solid rgba(56,189,248,0.12);
+    border-left: 3px solid var(--accent3);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .info-box strong { color: var(--accent3); }
+
+  /* WIRESHARK STEP */
+  .ws-step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .ws-head {
+    background: rgba(192,132,252,0.07);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ws-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    color: var(--purple);
+    background: rgba(192,132,252,0.12);
+    border: 1px solid rgba(192,132,252,0.2);
+    border-radius: 4px;
+    padding: 2px 7px;
+  }
+  .ws-head span { font-size: 13px; font-weight: 600; }
+  .ws-body { padding: 12px 18px; font-size: 13px; color: var(--sub); }
+  .ws-body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--purple);
+    background: rgba(192,132,252,0.07);
+    padding: 1px 6px; border-radius: 3px;
+  }
+
+  /* CIA TAGS */
+  .cia-row { display: flex; gap: 6px; margin-top: 8px; }
+  .cia {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px; letter-spacing: 0.5px;
+  }
+  .cia-c { background: rgba(56,189,248,0.1); color: var(--accent3); border: 1px solid rgba(56,189,248,0.2); }
+  .cia-i { background: rgba(192,132,252,0.1); color: var(--purple); border: 1px solid rgba(192,132,252,0.2); }
+  .cia-a { background: rgba(74,222,128,0.1); color: var(--accent); border: 1px solid rgba(74,222,128,0.2); }
+
+  /* SUMMARY TABLE */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  th {
+    background: var(--card2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--sub); text-align: left;
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px; font-size: 13px; color: var(--sub);
+    border-bottom: 1px solid #151b28; vertical-align: top;
+  }
+  td strong { color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--sub);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="module-tag">CLD7303 – Information Security · Section 2 · Practical Work</span>
+  <h1>Section 2 — Practical Work<br><span>Command-by-Command Guide</span></h1>
+  <p>Every exact command from Section 2 of the portfolio, in order, with a clear explanation of what each one does and what output to expect.</p>
+  <div class="tool-row">
+    <span class="tool">Apache2 v2.4.63</span>
+    <span class="tool">Nmap 7.95</span>
+    <span class="tool">Wireshark 4.4.4</span>
+    <span class="tool">UFW</span>
+    <span class="tool">curl</span>
+    <span class="tool">OpenSSL (mod_ssl)</span>
+    <span class="tool">Kali Linux · VirtualBox</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ─── 2.1 ENVIRONMENT SETUP ─── -->
+  <div class="sec-label"><span>2.1</span> Testing Environment Setup</div>
+
+  <!-- CMD 1 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">1</div>
+      <div class="cmd-info">
+        <h3>Install Apache2 Web Server</h3>
+        <p>Installs the Apache2 web server using the APT package manager. The <strong>-y flag</strong> auto-confirms all prompts so no manual input is needed. Version installed: <strong>2.4.63-1</strong> (already at latest release).</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> apt install apache2 -y</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> APT downloads and installs Apache2. You'll see package installation progress lines ending with <code>Setting up apache2 (2.4.63-1) ...</code></p>
+    </div>
+  </div>
+
+  <!-- CMD 2 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">2</div>
+      <div class="cmd-info">
+        <h3>Start the Apache2 Service</h3>
+        <p>Starts the Apache2 web server using <strong>systemctl</strong> (the Linux service manager). Without this, the server is installed but not running and will not serve any web pages.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> systemctl start apache2</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> No output on success. The server is now running in the background on port 80.</p>
+    </div>
+  </div>
+
+  <!-- CMD 3 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">3</div>
+      <div class="cmd-info">
+        <h3>Verify Apache2 is Running</h3>
+        <p>Checks and displays the current status of the Apache2 service. Confirms it is <strong>active (running)</strong> before proceeding. The timestamp shown in the document was <strong>12:07:45 IST, 05 May 2026</strong>.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> systemctl status apache2</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output shows: <code>Active: active (running) since ...</code> — green dot on supported terminals. This confirms Apache is live.</p>
+    </div>
+  </div>
+
+  <!-- ─── 2.1.2 VERIFY TOOLS ─── -->
+  <div class="sec-label"><span>2.1.2</span> Verify Required Tools</div>
+
+  <!-- CMD 4 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">4</div>
+      <div class="cmd-info">
+        <h3>Confirm All Tools Are Present</h3>
+        <p>Runs version checks on each tool before testing begins. This confirms that <strong>Wireshark 4.4.4</strong>, Apache2, UFW, and curl are all installed and operational. Run these one at a time.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre>wireshark --version     <span class="cm"># Confirm: Wireshark 4.4.4</span>
+apache2 -v              <span class="cm"># Confirm: Apache/2.4.63</span>
+ufw --version           <span class="cm"># Confirm: ufw is installed</span>
+curl --version          <span class="cm"># Confirm: curl is installed</span></pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Each command prints its version string. If any command is not found, install it before continuing.</p>
+    </div>
+  </div>
+
+  <!-- ─── 2.1.3 CREATE LOGIN PAGE ─── -->
+  <div class="sec-label"><span>2.1.3</span> Create the Vulnerable Login Page</div>
+
+  <!-- CMD 5 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-yellow">5</div>
+      <div class="cmd-info">
+        <h3>Open the nano Editor to Create login.html</h3>
+        <p>Opens the <strong>nano text editor</strong> with superuser privileges to create the login page inside Apache's web root (<code>/var/www/html/</code>). This is where Apache serves files from by default. At this stage the page posts over <strong>plain HTTP with no HTTPS or encryption</strong> — intentionally insecure for the exercise.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> nano /var/www/html/login.html</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> The nano editor opens. Type (or paste) the HTML below, then press <code>Ctrl+O</code> to save and <code>Ctrl+X</code> to exit.</p>
+    </div>
+  </div>
+
+  <!-- HTML content -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-yellow">↳</div>
+      <div class="cmd-info">
+        <h3>HTML to Type Inside nano</h3>
+        <p>This is the exact content of the login page. It creates a Company Login Portal with a <strong>POST form containing username and password fields</strong>. No HTTPS, no encryption — the form sends data in plaintext.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML — /var/www/html/login.html</span></div>
+      <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h1&gt;Company Login Portal&lt;/h1&gt;
+  &lt;form method=<span class="st">"POST"</span> action=<span class="st">"/login.html"</span>&gt;
+    &lt;input type=<span class="st">"text"</span>     name=<span class="st">"username"</span> placeholder=<span class="st">"Username"</span>&gt;
+    &lt;input type=<span class="st">"password"</span> name=<span class="st">"password"</span> placeholder=<span class="st">"Password"</span>&gt;
+    &lt;button type=<span class="st">"submit"</span>&gt;Login&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      <p class="expected"><strong>Save and exit →</strong> <code>Ctrl + O</code> (write file) → <code>Enter</code> (confirm filename) → <code>Ctrl + X</code> (exit nano)</p>
+    </div>
+  </div>
+
+  <!-- ─── 2.1.4 CONFIRM HTTP ─── -->
+  <div class="sec-label"><span>2.1.4</span> Confirm HTTP Accessibility</div>
+
+  <!-- CMD 6 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">6</div>
+      <div class="cmd-info">
+        <h3>Check Network Interfaces</h3>
+        <p>Displays all active network interfaces and their IP addresses. The document confirms two interfaces: <strong>loopback (lo) at 127.0.0.1/8</strong> and <strong>Ethernet (eth0) at 10.0.2.15/24</strong>.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre>ip a</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Lists all interfaces. Look for <code>lo: 127.0.0.1/8</code> and <code>eth0: 10.0.2.15/24</code> — confirms the machine is network-ready.</p>
+    </div>
+  </div>
+
+  <!-- CMD 7 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">7</div>
+      <div class="cmd-info">
+        <h3>Test Apache is Serving Content on Port 80</h3>
+        <p>Sends an HTTP GET request to localhost using <strong>curl</strong> (a command-line HTTP client). Confirms that Apache is live and serving content over <strong>unencrypted HTTP on port 80</strong>.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre>curl http://localhost</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Returns the raw HTML of the Apache2 default page — confirms the server is live and port 80 is open and accessible.</p>
+    </div>
+  </div>
+
+  <!-- ─── 2.2.1 VULNERABILITY 1 ─── -->
+  <div class="sec-label"><span>2.2.1</span> Vulnerability 1 — Inactive Firewall & Open Port Exposure</div>
+
+  <div class="warn-box">
+    <strong>⚠ CIA Impact:</strong> No firewall means the entire network surface is unrestricted. <strong>Confidentiality</strong> is at risk as any open port can be probed. <strong>Availability</strong> is threatened because without port-level control, denial-of-service attacks can target any service freely.
+  </div>
+
+  <!-- CMD 8 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-red">8</div>
+      <div class="cmd-info">
+        <h3>Run an Nmap Service Version Scan</h3>
+        <p>Runs <strong>Nmap</strong> (Network Mapper) against localhost with the <strong>-sV flag</strong> which probes open ports and identifies the version of the service running on each one. This is the pre-remediation scan that reveals what is exposed.</p>
+        <div class="cia-row"><span class="cia cia-c">Confidentiality ↓</span><span class="cia cia-a">Availability ↓</span></div>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre>nmap -sV localhost</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output shows: <code>80/tcp open  http  Apache httpd 2.4.63</code> — only port 80 is visible. Port 443 does NOT appear yet because HTTPS has not been set up.</p>
+    </div>
+  </div>
+
+  <!-- CMD 9 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-red">9</div>
+      <div class="cmd-info">
+        <h3>Check Firewall Status</h3>
+        <p>Checks whether the <strong>UFW (Uncomplicated Firewall)</strong> is active or inactive. At this stage it should be inactive — meaning <strong>no access control boundary exists</strong> and all services are fully exposed.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> ufw status</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output: <code>Status: inactive</code> — confirms no firewall rules are in place. This is the vulnerability: everything is open.</p>
+    </div>
+  </div>
+
+  <!-- ─── 2.2.2 VULNERABILITY 2 ─── -->
+  <div class="sec-label"><span>2.2.2</span> Vulnerability 2 — Plaintext Credential Transmission (4 Steps)</div>
+
+  <div class="warn-box">
+    <strong>⚠ CIA Impact:</strong> This is a direct, critical breach of <strong>Confidentiality</strong>. Any attacker on the same network path can capture and read credentials without any decryption. <strong>Integrity</strong> is also compromised — an attacker could modify the POST body in transit without detection.
+  </div>
+
+  <!-- WIRESHARK STEPS -->
+  <div class="ws-step">
+    <div class="ws-head"><span class="ws-num">STEP 1</span><span>Launch Wireshark on the Loopback Interface</span></div>
+    <div class="ws-body">
+      Run the command below. When Wireshark opens, <strong>select the loopback interface (lo)</strong> from the interface list and click the blue shark-fin start button to begin capturing. The capture file is written to <code>/tmp/wireshark_LoopbackIZXY03.pcapng</code>.
+    </div>
+  </div>
+
+  <!-- CMD 10 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-purple">10</div>
+      <div class="cmd-info">
+        <h3>Launch Wireshark</h3>
+        <p>Opens Wireshark with <strong>sudo</strong> (root privileges) so it can capture raw packets on network interfaces. Without sudo, Wireshark cannot access the loopback interface.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> wireshark</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Wireshark GUI opens. Select interface <code>lo</code> (loopback) and start the capture. Keep Wireshark running in the background.</p>
+    </div>
+  </div>
+
+  <div class="ws-step">
+    <div class="ws-head"><span class="ws-num">STEP 2</span><span>Simulate a Login — Send Credentials Over Plain HTTP</span></div>
+    <div class="ws-body">
+      While Wireshark is capturing, run the command below in a <strong>separate terminal window</strong>. This simulates a user logging in over unencrypted HTTP. Wireshark captures all <strong>10 packets</strong>: TCP three-way handshake, HTTP POST request, HTTP response, and FIN/ACK teardown.
+    </div>
+  </div>
+
+  <!-- CMD 11 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-purple">11</div>
+      <div class="cmd-info">
+        <h3>POST Login Credentials Over HTTP</h3>
+        <p><strong>curl -X POST</strong> sends an HTTP POST request (the same method a browser uses when you click Login). The <strong>-d flag</strong> attaches the form data — username and password — in the request body. Because this goes over HTTP (not HTTPS), the data is sent in <strong>plain, readable text</strong>.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH — NEW TERMINAL</span></div>
+      <pre>curl -X POST http://localhost/login.html \
+  -d <span class="st">"username=admin&amp;password=P@ssword123"</span></pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> The server returns the login page HTML. Meanwhile, Wireshark has captured all 10 packets including the POST with your credentials inside.</p>
+    </div>
+  </div>
+
+  <div class="ws-step">
+    <div class="ws-head"><span class="ws-num">STEP 3</span><span>Apply the HTTP Display Filter in Wireshark</span></div>
+    <div class="ws-body">
+      In the Wireshark <strong>filter bar</strong> at the top, type <code>http</code> and press Enter. This isolates only the HTTP packets — you will see <strong>Packet 4</strong> (the POST /login.html request, 274 bytes, <code>application/x-www-form-urlencoded</code>) and <strong>Packet 6</strong> (the HTTP/1.1 200 OK response, 588 bytes).
+    </div>
+  </div>
+
+  <div class="ws-step">
+    <div class="ws-head"><span class="ws-num">STEP 4</span><span>Expand the Packet to Read Credentials in Plaintext</span></div>
+    <div class="ws-body">
+      Click on Packet 4 in the packet list. In the <strong>Packet Details pane</strong> below, expand: <code>HTML Form URL Encoded</code>. You will see both credentials fully readable: <code>username = admin</code> and <code>password = P@ssword123</code>. <strong>No decryption or cracking was required.</strong> This is a complete real-world credential interception.
+    </div>
+  </div>
+
+  <!-- ─── 2.3.1 SSL/TLS ─── -->
+  <div class="sec-label"><span>2.3.1</span> Security Solution 1 — Enable SSL/TLS Encryption (HTTPS on Port 443)</div>
+
+  <div class="info-box">
+    <strong>ℹ CIA Improvement:</strong> <strong>Confidentiality</strong> — TLS 1.3 encrypts all client-server traffic; intercepted packets yield only ciphertext. <strong>Integrity</strong> — TLS Message Authentication Codes (MACs) detect any in-transit tampering and terminate the connection immediately.
+  </div>
+
+  <!-- CMD 12 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">12</div>
+      <div class="cmd-info">
+        <h3>Enable Apache's mod_ssl Module</h3>
+        <p><strong>a2enmod ssl</strong> activates Apache's SSL/TLS module. It also automatically enables the <strong>socache_shmcb</strong> dependency (a shared memory cache needed by mod_ssl). Without this module, Apache cannot serve HTTPS traffic.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> a2enmod ssl</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output confirms: <code>Enabling module ssl.</code> and <code>Enabling module socache_shmcb.</code> — SSL is now available but Apache must be restarted to use it.</p>
+    </div>
+  </div>
+
+  <!-- CMD 13 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">13</div>
+      <div class="cmd-info">
+        <h3>Activate the Default HTTPS Virtual Host</h3>
+        <p><strong>a2ensite default-ssl</strong> activates Apache's built-in default SSL virtual host configuration. This tells Apache to <strong>listen on port 443</strong> and use the self-signed certificate that ships with the apache2 package.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> a2ensite default-ssl</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output: <code>Enabling site default-ssl.</code> — port 443 is now configured but not yet active until Apache restarts.</p>
+    </div>
+  </div>
+
+  <!-- CMD 14 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">14</div>
+      <div class="cmd-info">
+        <h3>Enable the Headers Module</h3>
+        <p><strong>a2enmod headers</strong> enables Apache's headers module, which is required to set <strong>HSTS (HTTP Strict Transport Security)</strong> and other security response headers. HSTS tells browsers to only connect over HTTPS — preventing protocol downgrade attacks.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> a2enmod headers</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output: <code>Enabling module headers.</code></p>
+    </div>
+  </div>
+
+  <!-- CMD 15 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">15</div>
+      <div class="cmd-info">
+        <h3>Restart Apache2 to Apply All Changes</h3>
+        <p>Restarts the Apache2 service so all three modules (ssl, default-ssl, headers) take effect. Without this restart, the changes exist in config files but <strong>Apache is still running with the old settings</strong>.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> systemctl restart apache2</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> No output on success. Apache2 is now serving HTTPS on port 443 with TLS 1.3.</p>
+    </div>
+  </div>
+
+  <!-- VERIFICATION: HTTPS -->
+  <div class="sec-label"><span>2.3.1 ✓</span> Verification — HTTPS Active on Port 443</div>
+
+  <!-- CMD 16 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-blue">16</div>
+      <div class="cmd-info">
+        <h3>Verify HTTPS is Serving Content</h3>
+        <p>Sends an HTTPS GET request to localhost. The <strong>-k flag</strong> (insecure) bypasses the self-signed certificate warning, which is expected in a test environment. This confirms that port 443 is active and all content is now encrypted in transit.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre>curl -k https://localhost</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Returns the Apache2 default page HTML — but now served over <strong>HTTPS</strong>. Confirms port 443 is live and encryption is working.</p>
+    </div>
+  </div>
+
+  <!-- ─── 2.3.2 UFW ─── -->
+  <div class="sec-label"><span>2.3.2</span> Security Solution 2 — Configure UFW Firewall</div>
+
+  <div class="info-box">
+    <strong>ℹ CIA Improvement:</strong> <strong>Availability</strong> — closing ports 80 and 8080 reduces the attack surface and eliminates exposure to denial-of-service attacks. <strong>Confidentiality</strong> — blocking port 80 ensures no unencrypted HTTP connection can be established; all traffic is enforced through HTTPS.
+  </div>
+
+  <!-- CMD 17 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">17</div>
+      <div class="cmd-info">
+        <h3>Enable UFW — Activates the Firewall</h3>
+        <p>Activates UFW and sets the <strong>default policy: deny all inbound, allow all outbound</strong>. Before this command, there is no firewall — all ports are open. After this command, only ports with explicit ALLOW rules will accept connections.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> ufw enable</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output: <code>Firewall is active and enabled on system startup.</code> — UFW is now running with a deny-all inbound policy.</p>
+    </div>
+  </div>
+
+  <!-- CMD 18 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">18</div>
+      <div class="cmd-info">
+        <h3>Block All Inbound HTTP Traffic on Port 80</h3>
+        <p>Adds a <strong>DENY rule for port 80</strong>. This blocks all unencrypted HTTP connections, forcing all web traffic through the encrypted HTTPS channel on port 443. Nobody can connect over plain HTTP anymore.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> ufw deny 80</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output: <code>Rule added</code> (and <code>Rule added (v6)</code> for IPv6). Port 80 is now blocked.</p>
+    </div>
+  </div>
+
+  <!-- CMD 19 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">19</div>
+      <div class="cmd-info">
+        <h3>Allow Inbound HTTPS on Port 443</h3>
+        <p>Adds an <strong>ALLOW rule for port 443</strong>. This explicitly permits encrypted HTTPS connections to reach Apache2. Without this rule, the firewall would block HTTPS traffic too (because the default policy is deny inbound).</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> ufw allow 443</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output: <code>Rule added</code>. HTTPS traffic on port 443 is now allowed through the firewall.</p>
+    </div>
+  </div>
+
+  <!-- CMD 20 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-green">20</div>
+      <div class="cmd-info">
+        <h3>Allow SSH on Port 22 (Admin Access)</h3>
+        <p>Adds an <strong>ALLOW rule for port 22 (SSH)</strong> to retain remote administrative access to the machine. This ensures administrators can still connect, manage, and restore the system remotely. The document notes this rule already existed and was <strong>skipped</strong> — but you still run the command; UFW will just say "Skipping adding existing rule".</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> ufw allow 22</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output: <code>Rule already exists</code> (or <code>Rule added</code> if first time). SSH on port 22 is permitted.</p>
+    </div>
+  </div>
+
+  <!-- ─── VERIFICATION: FIREWALL ─── -->
+  <div class="sec-label"><span>2.3.2 ✓</span> Verification — Firewall Rules Confirmed</div>
+
+  <!-- CMD 21 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-blue">21</div>
+      <div class="cmd-info">
+        <h3>Display All Firewall Rules in Verbose Detail</h3>
+        <p>Shows the complete UFW status including the default policy and all active rules. The <strong>verbose flag</strong> gives more detail than just <code>ufw status</code>. This is the post-configuration confirmation check.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre><span class="kw">sudo</span> ufw status verbose</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output:
+<code>Status: active</code>
+<code>Default: deny (incoming), allow (outgoing)</code>
+<code>22     ALLOW IN</code>
+<code>443    ALLOW IN</code>
+<code>80     DENY IN</code>
+<code>8080   DENY IN</code>
+(plus matching IPv6 rules for each)</p>
+    </div>
+  </div>
+
+  <!-- CMD 22 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-blue">22</div>
+      <div class="cmd-info">
+        <h3>Confirm Port 80 is Blocked at the Firewall</h3>
+        <p>Attempts an HTTP connection to localhost. Because UFW now has a DENY rule for port 80, the <strong>connection is refused before it even reaches Apache</strong>. This is the definitive proof the firewall rule is working.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre>curl http://localhost</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output: <code>curl: (7) Failed to connect to localhost port 80: Connection refused</code> — the firewall blocked the connection. Port 80 is sealed.</p>
+    </div>
+  </div>
+
+  <!-- ─── 2.4 VERIFICATION ─── -->
+  <div class="sec-label"><span>2.4</span> Verification of Security Controls — Full Before vs. After Comparison</div>
+
+  <!-- CMD 23 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-blue">23</div>
+      <div class="cmd-info">
+        <h3>Post-Remediation Nmap Scan</h3>
+        <p>Re-runs the exact same Nmap scan from Step 8 (pre-remediation). The result should now show <strong>two open ports</strong> instead of one — proving HTTPS has been successfully enabled. Compare this output directly with the earlier scan.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH — POST-REMEDIATION</span></div>
+      <pre>nmap -sV localhost</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Output now shows TWO ports:
+<code>80/tcp   open  http      Apache httpd 2.4.63</code>
+<code>443/tcp  open  ssl/http  Apache httpd 2.4.63</code>
+TLS is correctly advertised. Port 443 was NOT in the pre-remediation scan — its presence confirms SSL is active. Scan time shown: <strong>12:48 IST</strong> (vs 12:31 IST pre-remediation).</p>
+    </div>
+  </div>
+
+  <!-- CMD 24 — Wireshark TLS filter -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-purple">24</div>
+      <div class="cmd-info">
+        <h3>Wireshark TLS Capture — Apply the tls Display Filter</h3>
+        <p>Start a new Wireshark capture on the loopback interface, then in the filter bar type <code>tls</code>. This shows only TLS handshake and encrypted data packets. The result is a <strong>complete TLS 1.3 handshake</strong> with no readable credentials visible — the direct opposite of the plaintext capture in Step 11.</p>
+        <div class="cia-row"><span class="cia cia-c">Confidentiality ↑</span><span class="cia cia-i">Integrity ↑</span></div>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">WIRESHARK FILTER BAR</span></div>
+      <pre>tls</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> You see:
+Packet 4: <code>Client Hello</code> (495 bytes, SNI=localhost) — TLS 1.3 handshake starts
+Packet 6: <code>Server Hello + Change Cipher Spec</code> (1465 bytes)
+Remaining: <code>Application Data</code> — encrypted, completely unreadable
+<strong>No form fields, usernames, or passwords are visible anywhere.</strong></p>
+    </div>
+  </div>
+
+  <!-- CMD 25 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-purple">25</div>
+      <div class="cmd-info">
+        <h3>HTTPS POST with TLS Capture — Side-by-Side Proof</h3>
+        <p>While Wireshark is capturing with the <code>tls</code> filter running, execute this command in a separate terminal. The server returns the login page HTML confirming the endpoint works. But in Wireshark, only <strong>opaque Application Data packets</strong> are visible — the credentials are completely concealed inside encrypted TLS records.</p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre>curl -k -X POST https://localhost/login.html \
+  -d <span class="st">"username=admin&amp;password=P@ssword123"</span></pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Terminal returns the login page HTML (endpoint reachable). Wireshark shows ONLY encrypted Application Data — <strong>no readable credentials at any layer</strong>. This is the definitive before/after proof.</p>
+    </div>
+  </div>
+
+  <!-- CMD 26 -->
+  <div class="cmd-card">
+    <div class="cmd-top">
+      <div class="step-dot dot-blue">26</div>
+      <div class="cmd-info">
+        <h3>Standalone HTTPS Login Endpoint Confirmation</h3>
+        <p>A final standalone POST to confirm three things simultaneously: (a) HTTPS is fully operational on port 443, (b) the login endpoint responds correctly, (c) the entire exchange including POST credentials is encrypted by TLS throughout. <strong>No plaintext data is exposed at any layer.</strong></p>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span class="lang">BASH</span></div>
+      <pre>curl -k -X POST https://localhost/login.html</pre>
+      <p class="expected"><strong>WHAT HAPPENS →</strong> Returns the login page HTML over HTTPS. The <code>-k</code> flag is still needed because we are using a self-signed certificate. All traffic is encrypted end-to-end.</p>
+    </div>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="sec-label"><span>2.5</span> Vulnerability & Remediation Summary</div>
+
+  <table>
+    <tr>
+      <th>Vulnerability</th>
+      <th>Control Applied</th>
+      <th>Evidence (Commands)</th>
+      <th>CIA Triad Improvement</th>
+    </tr>
+    <tr>
+      <td><strong>No firewall; HTTP port 80 fully exposed</strong></td>
+      <td>UFW enabled: deny 80, allow 443, allow 22; default deny inbound</td>
+      <td>Commands 17–22</td>
+      <td><span class="cia cia-a">Availability ↑</span> <span class="cia cia-c">Confidentiality ↑</span></td>
+    </tr>
+    <tr>
+      <td><strong>Login credentials in plaintext over HTTP</strong></td>
+      <td>SSL/TLS via mod_ssl; HTTPS on port 443; security headers enabled</td>
+      <td>Commands 12–16</td>
+      <td><span class="cia cia-c">Confidentiality ↑</span> <span class="cia cia-i">Integrity ↑</span></td>
+    </tr>
+  </table>
+
+</div>
+
+<footer>
+  <span>CLD7303 Information Security · Section 2: Practical Work · 26 Commands Total</span>
+  <span>Apache2 · Nmap · Wireshark · UFW · curl · OpenSSL · Kali Linux</span>
+</footer>
+
+</body>
+</html>
